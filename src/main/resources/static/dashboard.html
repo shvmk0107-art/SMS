@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SMS</span>
+            </div>
+            <div class="navbar-menu">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-section="attendance">Attendance</a></li>
+                    <li><a href="#" class="nav-link" data-section="results">Results</a></li>
+                    <li><a href="#" class="nav-link" data-section="notices">Notices</a></li>
+                    <li><a href="#" class="nav-link" data-section="profile">Profile</a></li>
+                </ul>
+            </div>
+            <div class="navbar-user">
+                <span id="userDisplay"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <h3>Academic</h3>
+                    <ul>
+                        <li><a href="#" class="menu-item active" data-section="dashboard">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="attendance">
+                            <i class="fas fa-calendar-check"></i> Attendance
+                        </a></li>
+                        <li><a href="#" class="menu-item" data-section="results">
+                            <i class="fas fa-chart-bar"></i> Results
+                        </a></li>
+                    </ul>
+                </div>
+                <div class="menu-section">
+                    <h3>Communication</h3>
+                    <ul>
+                        <li><a href="#" class="menu-item" data-section="notices">
+                            <i class="fas fa-bell"></i> Notices
+                        </a></li>
+                    </ul>
+                </div>
+                <div class="menu-section">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="#" class="menu-item" data-section="profile">
+                            <i class="fas fa-user"></i> Profile
+                        </a></li>
+                        <li><a href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your academic portal</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card stats-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Attendance</h3>
+                            <p id="attendanceStats">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Average Grade</h3>
+                            <p id="gradeStats">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Subjects</h3>
+                            <p id="subjectStats">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Notices</h3>
+                            <p id="noticeStats">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Recent Results</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Marks</th>
+                                        <th>Grade</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentResultsTable">
+                                    <tr><td colspan="4" class="text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attendance Section -->
+            <section id="attendance" class="content-section">
+                <div class="section-header">
+                    <h1>Attendance</h1>
+                    <p>Your attendance records</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Attendance Records</h2>
+                        <div class="filter-group">
+                            <select id="subjectFilter">
+                                <option value="">All Subjects</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTable">
+                                <tr><td colspan="4" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h2>Attendance Summary</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-summary">
+                            <div class="summary-item">
+                                <h3>Overall Attendance</h3>
+                                <div class="progress-bar">
+                                    <div id="attendancePercentage" class="progress" style="width: 0%"></div>
+                                </div>
+                                <p id="attendancePercentageText">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="content-section">
+                <div class="section-header">
+                    <h1>Results</h1>
+                    <p>Your exam results and performance</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Results</h2>
+                        <div class="filter-group">
+                            <select id="examTypeFilter">
+                                <option value="">All Exam Types</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Exam Type</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                    <th>Percentage</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable">
+                                <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notices Section -->
+            <section id="notices" class="content-section">
+                <div class="section-header">
+                    <h1>Notices & Announcements</h1>
+                    <p>Important academic announcements</p>
+                </div>
+
+                <div class="notice-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="ACADEMIC">Academic</button>
+                    <button class="filter-btn" data-filter="GENERAL">General</button>
+                    <button class="filter-btn" data-filter="URGENT">Urgent</button>
+                </div>
+
+                <div id="noticesContainer" class="notices-container">
+                    <p class="text-center">Loading...</p>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <h1>Profile</h1>
+                    <p>Your profile information</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Personal Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <label>Username</label>
+                                <p id="profileUsername">-</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Full Name</label>
+                                <p id="profileFullName">-</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Email</label>
+                                <p id="profileEmail">-</p>
+                            </div>
+                            <div class="info-row">
+                                <label>Role</label>
+                                <p id="profileRole">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
